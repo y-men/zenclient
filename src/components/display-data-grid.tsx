@@ -8,14 +8,11 @@ import {router} from "next/client";
 import {useRouter} from "next/navigation";
 
 
-export default function DisplayDataGrid({ columns , rows, routePrefix = "sprint"}: { columns?: any[], rows?: any[], routePrefix?: string }) {
+export default function DisplayDataGrid({ columns, rows, routePrefix = "sprint", onRowClicked }: { columns?: any[], rows?: any[], routePrefix?: string, onRowClicked?: (event: any) => void }) {
+    console.log("DisplayDataGrid rows:", rows);
     const router = useRouter();
 
-    // If columns are not provided, use the default columns
-    const sprintRows = useGlobalStore(state => state.sprints);
-    rows = rows ?? sprintRows;
-
-
+    // Always use the rows prop passed in from the parent
     const columnDefs = columns ?? [
         { headerName: ' ', field: 'actions' },
         { headerName: 'Id', field: 'id' },
@@ -23,7 +20,7 @@ export default function DisplayDataGrid({ columns , rows, routePrefix = "sprint"
     ];
 
     return (
-        <div className="ag-theme-quartz" style={{ height: '100%', width: '100%' }}>
+        <div className="ag-theme-quartz" style={{ height: '400px', width: '100%' }}>
             <AgGridReact
                 rowData={rows}
                 // @ts-ignore
@@ -41,10 +38,7 @@ export default function DisplayDataGrid({ columns , rows, routePrefix = "sprint"
                 onGridReady={(params: any) => {
                     params.api.sizeColumnsToFit();
                 }}
-                onRowClicked={(event: any) => {
-                    console.log("row clicked", event.data);
-                    router.push(`/${routePrefix}/${event.data.id}`);
-                } }
+                {...(onRowClicked ? { onRowClicked } : {})}
 
             />
         </div>

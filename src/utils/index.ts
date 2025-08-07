@@ -46,7 +46,7 @@ function getCurrentQuarterByCalendar() {
     return `${quarter}${year}`;
 }
 
-export const getCurrentQuarter = (): string => {
+export const getCurrentQuarter = (): {id:string, quarter:string, year:string} => {
     // return getCurrentQuarterByCalendar();
-    return "Q22024";
+    return {id:"Q22024", quarter:"Q2", year:"2024"};
 };

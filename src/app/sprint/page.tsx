@@ -2,28 +2,22 @@
 // TODO Display list of sprints
 // TODO Generalize the page with all the setup and use it in sprints page
 
-import {retrieveActiveSprints, retrieveTasks} from "@/actions";
-import {HydrateGlobalStore} from "@/components/hydrate-store";
-// import EditableDataGrid from "@/components/editable-data-grid";
-import DisplayDataGrid from "@/components/display-data-grid";
+import { retrieveActiveSprints } from "@/actions";
+import { HydrateGlobalStore } from "@/components/hydrate-store";
+import { useGlobalStore } from "@/store/global-store";
+import React from "react";
 import Link from "next/link";
+import AllSprintsClient from "./all-sprints-client";
 
-export default async function Sprints() {
-    const rows = await retrieveActiveSprints();
-
-    /*
-    INFO
-    Sprint are already defined by the quartely planning, so we can just display them here
-    The planner edits the next sprint in terms of capacity provded by the team and the visible constratins
-     */
-
+export default async function AllSprints() {
+    const sprints = await retrieveActiveSprints();
     return (
-        <div className="container-fluid d-flex flex-column" style={{height: '100%'}}>
-            <h1>Sprints Page</h1>
-            <HydrateGlobalStore >
-                <DisplayDataGrid/>
-            </HydrateGlobalStore>
+        <div className="container-fluid d-flex flex-column" style={{ height: "100%" }}>
+            <h1> Sprints</h1>
 
+            <HydrateGlobalStore>
+                <AllSprintsClient sprints={sprints} />
+            </HydrateGlobalStore>
         </div>
-    )
-} // Path: src/app/constraints/home-items-container.tsx
+    );
+}

@@ -62,6 +62,7 @@ export const HydrateGlobalStore = ({ children }) => {
         if( !isConstraintsValid){
             (async () => {
                 const constraintsFromDb = await retrieveConstraints();
+                console.log("[HydrateGlobalStore] constraintsFromDb:", constraintsFromDb);
                 //@ts-expect-error
                 setConstraints(constraintsFromDb);
                 setConstraintsValid(true)

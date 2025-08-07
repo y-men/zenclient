@@ -1,5 +1,6 @@
 import {HydrateGlobalStore} from "@/components/hydrate-store";
 import ConstraintsDataGrid from "@/app/constraints/constraints-data-grid";
+import { updateManyConstraintsServer } from "@/actions/constraint-actions";
 
 
 // TODO
@@ -10,9 +11,9 @@ export default async function ConstraintsPage() {
 
 
     return <>
-        <h1>Constraints Page</h1>
+        <h1>Settings</h1>
         <HydrateGlobalStore>
-            <ConstraintsDataGrid/>
+            <ConstraintsDataGrid onSave={updateManyConstraintsServer} />
         </HydrateGlobalStore>
     </>
 

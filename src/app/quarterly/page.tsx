@@ -10,7 +10,7 @@ export default async function QuarterlyPlans() {
     const rows = await retrieveQuarterlyPlans();
 
     return (
-        <div className="container-fluid d-flex flex-column" style={{height: '100%'}}>
+        <div className="container-fluid d-flex flex-column">
             <h1>Quarterly Plans</h1>
             <Link href="/quarterly/add/">
                 <button className="btn btn-primary mb-2">

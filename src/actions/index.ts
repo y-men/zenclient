@@ -39,12 +39,18 @@ const quarterOwnerCommitmentRepository = new SQLLiteQuarterOwnerCommitmentReposi
 
 // -- Epic Form operations -----------------
 
+export const addEpicAction = async ( params:any) => {
+    dlog()
+    redirect("/epic/add")
+}
+
+
 // @ts-ignore
 export async function retriveEpicsHeadCountInvestment(): Promise<number[][]> {
     dlog()
     // Retrieve the commitment data for the epics
     const currentQuarter = getCurrentQuarter();
-    const commitments = await quarterOwnerCommitmentRepository.getCommitmentsByQuarter(currentQuarter) || [];
+    const commitments = await quarterOwnerCommitmentRepository.getCommitmentsByQuarter(currentQuarter.id) || [];
     console.dir(commitments);
 
     const epics = await epicRepository.getAll() || [];

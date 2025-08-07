@@ -1,15 +1,17 @@
 import create from 'zustand';
-import {getCurrentQuarter as currentQuarter } from "../utils";
+import { getCurrentQuarter } from "../utils";
 
 interface GlobalStore {
+    currentSprint: { id: string; name: string };
+    setCurrentSprint: (sprint: { id: string; name: string }) => void;
     sprints: { id: string; name: string }[];
     setSprints: (sprints: { id: string; name: string }[]) => void;
 
     isSprintsValid: boolean;
     setSprintsValid: (isValid: boolean) => void;
 
-    constraints: { name: string, value: number, project: string }[];
-    setConstraints: (constraints: { name: string, value: number, project: string }[]) => void;
+    constraints: import("@/model/types").IConstraint[];
+    setConstraints: (constraints: import("@/model/types").IConstraint[]) => void;
     isConstraintsValid: boolean;
     setConstraintsValid: (isValid: boolean) => void;
 
@@ -23,8 +25,8 @@ interface GlobalStore {
     isEpicsValid: boolean;
     setEpicsValid: (isValid: boolean) => void;
 
-    currentQuarter: string;
-    setCurrentQuarter: (quarter: string) => void;
+    currentQuarter: {id:string, quarter:string, year:string};
+    setCurrentQuarter: (quarter: {id:string, quarter:string, year:string}) => void;
 }
 
 export const useGlobalStore = create<GlobalStore>((set) => ({
@@ -44,6 +46,8 @@ export const useGlobalStore = create<GlobalStore>((set) => ({
     setOwnersValid: (isValid) => set({ isOwnersValid: isValid }),
     isEpicsValid: false,
     setEpicsValid: (isValid) => set({ isEpicsValid: isValid }),
-    currentQuarter: currentQuarter(),//getCurrentQuarter(),
+    currentQuarter: getCurrentQuarter(), // Uses utility that returns the correct object shape
     setCurrentQuarter: (quarter) => set({ currentQuarter: quarter }),
+    currentSprint: { id: 'S1Q22024', name: 'S1Q22024' },
+    setCurrentSprint: (sprint) => set({ currentSprint: sprint }),
 }));

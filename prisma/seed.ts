@@ -51,6 +51,16 @@ const seed = async () => {
             prisma.owner.create({ data: { name: "Sif" } })
         ]);
 
+        // 2. Create Constraints
+        console.log("2. Adding constraints data");
+        const constraints = await Promise.all([
+            prisma.constraint.create({ data: { name: "Work days in sprint", units: "days", value: 0 } }),
+            prisma.constraint.create({ data: { name: "Engagement", units: "%", value: 0 } }),
+            prisma.constraint.create({ data: { name: "Contingency", units: "%", value: 0 } }),
+            prisma.constraint.create({ data: { name: "Tech debt", units: "%", value: 0 } })
+        ]);
+
+
         // 2. Create Epics
         console.log("2. Adding epic data");
         const epics = await Promise.all([

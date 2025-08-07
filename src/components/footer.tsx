@@ -22,8 +22,9 @@ export default function Footer() {
           paddingTop: "4px",
       }}
     >
-      <div style={{ marginRight: "auto", border: "1px solid", padding: "2px"  }}>
-        {currentQuarter}
+      {/* <div style={{ marginRight: "auto", border: "1 px solid", padding: "2px"  }}> */}
+      <div>
+        {currentQuarter.id}
       </div>{" "}
 
         <span style={{ marginLeft: "auto" }}>

@@ -1,20 +1,11 @@
 import Link from "next/link";
+import SecondaryNav from "@/components/secondary-nav";
 import {HydrateGlobalStore} from "@/components/hydrate-store";
 import QuarterlyPlanningGrid from "@/app/quarterly/quarterly-planning-grid";
 import {saveQuarterlyPlan} from "@/actions";
 import {SQLLiteQuarterOwnerCommitmentRepository, SQLLiteQuartersRepository} from "@/db";
 
-// TODO Consider as a common component
-// TODO refactor: Add all the styles to the css file and use in all the nav items
-const SecondaryNav = () => {
-    return (
-        <div className="ms-auto">
-            <Link href="/quarterly/" className="nav-link p-0 pe-2">
-                All Plans
-            </Link>
-        </div>
-    )
-}
+// Removed inline SecondaryNav in favor of shared component.
 const quartersRepository = new SQLLiteQuartersRepository()
 const quarterOwnerCommitmentRepository = new SQLLiteQuarterOwnerCommitmentRepository()
 
@@ -26,8 +17,8 @@ export  default async({params}) => {
 
     return (
         <div className="container-fluid d-flex flex-column" style={{height: '100%'}}>
-            <SecondaryNav/>
-            <h1>Edit Quarterly Plan</h1>
+            <SecondaryNav href="/quarterly/" label="All Plans" />
+            <h1>Quarterly Plan {qp?.quarter}-{qp?.year}</h1>
             <HydrateGlobalStore>
                 <QuarterlyPlanningGrid
                     // month={qp?.year as 'Jan' | 'Apr' | 'Jul' | 'Oct' ?? 'Jan'}

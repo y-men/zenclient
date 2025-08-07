@@ -63,7 +63,7 @@ const HomeItemsContainer: React.FC = () => {
                 <span className={classes.jotiOneWelcome}>{getHomePageGreeting()}</span>
             </div>
             <Row className="mx-auto w-100" style={{ maxWidth: '60%' }}>
-                <InfiniteScroll
+                {/* <InfiniteScroll
                 dataLength={items.length}
                 next={fetchMoreData}
                 hasMore={hasMore}
@@ -88,7 +88,7 @@ const HomeItemsContainer: React.FC = () => {
                         </Card.Body>
                     </Card>
                 ))}
-            </InfiniteScroll>
+            </InfiniteScroll> */}
             </Row>
         </Container>
     );

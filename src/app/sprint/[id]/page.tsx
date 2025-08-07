@@ -3,6 +3,7 @@ import MatrixFormGrid from "@/components/matrix-form-grid";
 import {dlog} from "@/utils";
 import {SQLLiteOwnerRepository, SQLLiteSprintOwnerCommitmentRepository} from "@/db";
 import {HydrateGlobalStore} from "@/components/hydrate-store";
+import SecondaryNav from "@/components/secondary-nav";
 import {ISprintOwnerCommitment} from "@/model/types";
 import {redirect} from "next/navigation";
 import {revalidatePath} from "next/cache";
@@ -41,9 +42,16 @@ const retrieveSprintData = async (x :any, props: { params: { id: string } }): Pr
     return matrix;
 }
 
-export default async function EditSprint(props: { params: { id: string } }) {
+import { useGlobalStore } from "@/store/global-store";
+import { useEffect } from "react";
+
+export default async function SprintDetail(props: { params: { id: string } }) {
 
     const {name} = (await retriveAllSprintDataById(props.params.id)) || {name: "N/A"};
+
+    // Set current sprint in global store (for client components, this would be a useEffect)
+    // For SSR, you may want to pass sprint to a client child and set it there
+
     const owners = ['Thor', 'Fandral', 'Hogun', 'Volstagg', 'Sif'];
     const deductions = [
         {id: '1', name: 'Sprint Ceremonies'},
@@ -92,8 +100,8 @@ export default async function EditSprint(props: { params: { id: string } }) {
 
     return (
         <div className="container-fluid d-flex flex-column" style={{height: '100%'}}>
-            <h1>Edit Sprint</h1>
-            <h3 className=" text-center mt-4">{name}</h3>
+            <SecondaryNav href="/sprint" label="All Sprints" />
+            <h1>Sprint {name}</h1>
             <HydrateGlobalStore>
                 <MatrixFormGrid y={deductions}
                                 matrixFormAction={updateSprintData}
